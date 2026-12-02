@@ -663,10 +663,82 @@ PRODUCT_DEMOS = [
     },
 ]
 
+
+# Own products and hobby builds, added Dec 2026. All shown with sample data.
+OWN_DEMOS = [
+    {
+        "video": "mobile-khata.mp4", "tag": "Built by IMADI Tech", "client": "Mobile Khata · for small businesses",
+        "headline": "Your whole business, *on one screen*",
+        "points": ["Invoices in seconds, ready to print", "Stock tracked automatically", "See who owes you what"],
+        "narration": ["This is Mobile Khata, a business app we built for small shops and traders.",
+                      "Your sales, payments, pending amounts and low stock show up on one dashboard.",
+                      "Create a professional invoice in seconds, and share it with your customer.",
+                      "A clear ledger shows exactly who owes you, and reports show how the business is doing."],
+        "cta": {"headline": "Need an app for *your business?*", "line": "Want an app like this for your business? Message IMADI Tech on WhatsApp."},
+        "caption": ("Built by IMADI Tech: Mobile Khata.\n\nMany small businesses still run on notebooks and memory. Mobile Khata puts sales, stock, invoices and customer ledgers in one simple app: create an invoice in seconds, see who owes you, and get sales, receivables and stock reports. (Demo shown with sample data.)"),
+    },
+    {
+        "video": "farmazona.mp4", "tag": "Built by IMADI Tech", "client": "Farmazona · beauty parlour dashboard",
+        "headline": "Billing, stock and *daily closing*",
+        "points": ["Bill ready, sent on WhatsApp", "See what sells and what you earn", "End-of-day cash vs bank in one tap"],
+        "narration": ["This is a dashboard we built for a beauty parlour in Karachi.",
+                      "Pick the services, and the bill is ready to send on WhatsApp.",
+                      "The owner sees what sells, who returns, and what the business earns, with no spreadsheet.",
+                      "And at the end of the day, one tap shows cash against bank."],
+        "cta": {"headline": "Need an app like this *for your business?*", "line": "We build apps, WhatsApp bots and automation for small businesses. Message IMADI Tech."},
+        "caption": ("Built by IMADI Tech: a parlour dashboard.\n\nBilling, balances, stock and daily closing, all from a phone, with WhatsApp built in. The bill goes to the customer in one tap, the owner sees what sells and what she earns, and the day closes with cash and bank totals side by side. (Demo shown with sample data.)"),
+    },
+    {
+        "video": "cfci.mp4", "tag": "Built by IMADI Tech", "client": "Child-Friendly City Index · open source",
+        "headline": "Is your area good *for children?*",
+        "points": ["AI scores safety, play and mobility", "Shows risks and clear next steps", "Compare areas side by side"],
+        "narration": ["This is the Child-Friendly City Index, a free, open-source tool we built.",
+                      "Describe a neighborhood, and AI scores its safety, play, mobility, and comfort for children.",
+                      "It shows the biggest risks, and suggests clear next steps for the city.",
+                      "You can also compare areas side by side."],
+        "cta": {"headline": "Have an idea for a *tool like this?*", "line": "Have an idea you want built? Let's talk. Message IMADI Tech on WhatsApp."},
+        "caption": ("Built by IMADI Tech: the Child-Friendly City Index.\n\nA free, open-source tool that scores how good a neighborhood is for children across safety, play, mobility and comfort, flags the biggest risks, and suggests next steps. Areas can be compared side by side. (Demo shown with sample data.)"),
+    },
+    {
+        "video": "marist.mp4", "tag": "Hobby project", "client": "Marist · AI assistant on WhatsApp",
+        "headline": "An AI that asks *one useful question* at a time",
+        "points": ["Learns about your business", "Finds where time is lost", "Suggests a practical automation"],
+        "narration": ["This is Marist, an AI assistant on WhatsApp that I built as a side project.",
+                      "It asks one useful question at a time to understand your business.",
+                      "It finds where your time is being lost.",
+                      "Then it suggests a practical automation, and offers a clear next step."],
+        "cta": {"headline": "Want a bot that *talks to your customers?*", "line": "Want a WhatsApp assistant for your business? Message IMADI Tech."},
+        "caption": ("A side project from IMADI Tech: Marist.\n\nAn AI assistant on WhatsApp that listens to a business problem, asks one useful question at a time, and suggests a practical automation. A small experiment in making AI feel like a helpful conversation. (Sample chat shown for demo.)"),
+    },
+    {
+        "video": "meal-planner.mp4", "tag": "Hobby project", "client": "SmartPlan Meals · weekly menu planner",
+        "headline": "A week of meals *in one click*",
+        "points": ["7-day menu for breakfast, lunch, dinner", "Grocery list builds itself", "Switch diet, the plan updates"],
+        "narration": ["This is SmartPlan Meals, a side project that plans your week of food.",
+                      "One click generates a seven-day menu with breakfast, lunch, and dinner.",
+                      "The grocery list builds itself from the menu.",
+                      "Switch to a different diet, and the whole plan updates instantly."],
+        "cta": {"headline": "Got a *simple idea?* Let's build it.", "line": "Have a simple idea you want turned into an app? Message IMADI Tech."},
+        "caption": ("A side project from IMADI Tech: a smart meal planner.\n\nOne click creates a 7-day menu, the grocery list builds itself from it, and switching diet updates everything instantly. Small tools like this are where good automation ideas start. (Demo shown with sample data.)"),
+    },
+    {
+        "video": "heatguard.mp4", "tag": "Built by IMADI Tech", "client": "HeatGuard · heat-safety alerts",
+        "headline": "Early warning for *outdoor crews*",
+        "points": ["Checks the weather every 15 minutes", "Workers answer on WhatsApp", "Supervisor is alerted, every step logged"],
+        "narration": ["This is HeatGuard, a heat safety system for crews who work outdoors.",
+                      "It checks the weather often, and sends heat alerts to workers on WhatsApp.",
+                      "A worker can tap that they feel unwell.",
+                      "The supervisor is alerted right away, and every step is logged."],
+        "cta": {"headline": "Need a WhatsApp system *for your team?*", "line": "Need alerts or updates for your team on WhatsApp? Message IMADI Tech."},
+        "caption": ("Built by IMADI Tech: HeatGuard.\n\nAn early-warning system for outdoor crews in extreme heat. It watches the weather, sends heat-safety guidance to workers on WhatsApp, lets a worker report feeling unwell, and alerts the supervisor while logging every step. It is guidance, not a medical diagnosis. (Demo shown with sample data.)"),
+    },
+]
+
 # Client work and own products, mixed so the feed alternates between them.
 # The AI Sales Engine demo (PRODUCT_DEMOS[0]) is left out until the product is finished.
 DEMOS = [DEMOS[0], DEMOS[1], DEMOS[2], DEMOS[3], PRODUCT_DEMOS[1],
-         DEMOS[4], DEMOS[5], DEMOS[6], PRODUCT_DEMOS[2]]
+         DEMOS[4], DEMOS[5], DEMOS[6], PRODUCT_DEMOS[2],
+         OWN_DEMOS[0], OWN_DEMOS[1], OWN_DEMOS[2], OWN_DEMOS[3], OWN_DEMOS[4], OWN_DEMOS[5]]
 
 
 def pick_reel(nth: int) -> tuple[str, dict]:
