@@ -115,7 +115,7 @@ POSTS = [
         "problem": "Pickups depended on informal calls, with no record of requests, prices or collections.",
         "solution": "Customers and collectors handle everything in a WhatsApp chat, and every pickup reaches a dashboard.",
         "caption": ("No app to download. No forms. Just WhatsApp.\n\n"
-                    "For ReNaz, a scrap collection business in Karachi, we built a platform where customers book pickups and collectors complete jobs entirely through WhatsApp conversations, while the team tracks every pickup on a dashboard.\n\n"
+                    "For a scrap collection business in Karachi, we built a platform where customers book pickups and collectors complete jobs entirely through WhatsApp conversations, while the team tracks every pickup on a dashboard.\n\n"
                     "Your customers are already on WhatsApp. Your business can be too."),
     },
     {
@@ -580,15 +580,15 @@ DEMOS = [
         "caption": ("Real client work: Company Monitor.\n\nA multi-branch business in Nairobi needed to know what was happening to its WhatsApp leads. Each branch now links its WhatsApp Business number by QR code, every conversation is saved, and management can spot leads being diverted to personal numbers. (Demo shown with sample data.)"),
     },
     {
-        "video": "renaz-bot.mp4", "client": "Client work · ReNaz, Karachi",
+        "video": "renaz-bot.mp4", "client": "Client work · Scrap collection company, Karachi",
         "headline": "Book a pickup *in a WhatsApp chat*",
         "points": ["Choose scrap type and quantity", "Share location and a time slot", "Request goes to the dashboard"],
-        "narration": ["Meet ReNaz, a scrap collection service in Karachi.",
+        "narration": ["Meet a scrap collection service in Karachi.",
                       "Customers book a pickup entirely inside WhatsApp.",
                       "They choose the type of scrap, share their location, and pick a time slot.",
                       "The request goes straight to the team's dashboard. No app to download."],
         "cta": {"headline": "Your customers are *already on WhatsApp.*", "line": "Your customers are already on WhatsApp. Let's build your bot."},
-        "caption": ("Real client work: ReNaz WhatsApp booking bot.\n\nCustomers book scrap pickups in a simple WhatsApp conversation: scrap type, quantity, location and time slot. No app, no forms. Every request reaches the operations dashboard automatically. (Demo shown with sample data.)"),
+        "caption": ("Real client work: a WhatsApp booking bot for a scrap collection company in Karachi.\n\nCustomers book scrap pickups in a simple WhatsApp conversation: scrap type, quantity, location and time slot. No app, no forms. Every request reaches the operations dashboard automatically. (Demo shown with sample data.)"),
     },
     {
         "video": "erp-demo.mp4", "client": "Client work · Logistics company, UK",
@@ -602,15 +602,15 @@ DEMOS = [
         "caption": ("Real client work: a custom ERP and accounting platform for a UK logistics company.\n\nThey were moving from manual accounting and wanted software built around their own process. Invoices apply UK VAT automatically, credit notes take one click, and invoices can be emailed straight from the app. (Demo shown with sample data.)"),
     },
     {
-        "video": "renaz-dashboard.mp4", "client": "Client work · ReNaz, Karachi",
+        "video": "renaz-dashboard.mp4", "client": "Client work · Scrap collection company, Karachi",
         "headline": "Every booking, *on one dashboard*",
         "points": ["Live operations overview", "New requests appear automatically", "Assign a verified collector"],
-        "narration": ["Here's the other side of the ReNaz WhatsApp bot.",
+        "narration": ["Here's the other side of the scrap pickup WhatsApp bot.",
                       "Every pickup a customer books on WhatsApp appears here automatically.",
                       "The team sees live operations at a glance.",
                       "And assigns each job to a verified collector in one click."],
         "cta": {"headline": "Chat in front. *Dashboard behind.*", "line": "Want a WhatsApp bot with a dashboard like this? Message IMADI Tech."},
-        "caption": ("Real client work: the ReNaz operations dashboard.\n\nEvery pickup booked through the ReNaz WhatsApp bot appears here automatically. The team tracks requests, collectors and completed pickups, and assigns each job to a verified collector. (Demo shown with sample data.)"),
+        "caption": ("Real client work: the operations dashboard for a scrap collection company.\n\nEvery pickup booked through the WhatsApp bot appears here automatically. The team tracks requests, collectors and completed pickups, and assigns each job to a verified collector. (Demo shown with sample data.)"),
     },
     {
         "video": "claims-dashboard.mp4", "client": "Client work · Logistics company, UK",
