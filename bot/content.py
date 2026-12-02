@@ -664,7 +664,8 @@ PRODUCT_DEMOS = [
 ]
 
 # Client work and own products, mixed so the feed alternates between them.
-DEMOS = [DEMOS[0], DEMOS[1], PRODUCT_DEMOS[0], DEMOS[2], DEMOS[3], PRODUCT_DEMOS[1],
+# The AI Sales Engine demo (PRODUCT_DEMOS[0]) is left out until the product is finished.
+DEMOS = [DEMOS[0], DEMOS[1], DEMOS[2], DEMOS[3], PRODUCT_DEMOS[1],
          DEMOS[4], DEMOS[5], DEMOS[6], PRODUCT_DEMOS[2]]
 
 
