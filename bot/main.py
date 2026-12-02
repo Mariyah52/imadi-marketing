@@ -76,9 +76,12 @@ def main() -> int:
         plan["nth"] = args.nth
         plan["voice"] = config.VOICES[args.nth % len(config.VOICES)]
 
+    from . import month
+    planned = None if (args.demo is not None or args.nth is not None or fmt) else month.lookup(plan["date"], plan["slot"], plan["format"])
+
     clip = None
     if plan["format"] == "reel":
-        plan["reel_kind"], item = content.pick_reel(plan["nth"])
+        plan["reel_kind"], item = ("talk", planned) if planned else content.pick_reel(plan["nth"])
         if args.demo is not None:
             plan["reel_kind"], item = "demo", content.DEMOS[args.demo % len(content.DEMOS)]
         else:
@@ -88,7 +91,7 @@ def main() -> int:
             if clip:
                 plan["reel_kind"], item = "clip", {"video": clip.name}
     else:
-        item = content.pick(plan["format"], plan["nth"])
+        item = planned or content.pick(plan["format"], plan["nth"])
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
     out = ROOT / "output" / f"{stamp}-{plan['format']}"
     kind = f" ({plan['reel_kind']})" if plan.get("reel_kind") else ""
