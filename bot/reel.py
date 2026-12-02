@@ -105,9 +105,15 @@ def build(item: dict, theme: str, voice: str, out_dir: Path) -> Path:
     # The logo, tag and footer sit in the same place on every scene, so only the
     # message changes on screen as the scenes crossfade.
     tag = item.get("tag", "WhatsApp automation")
-    pages = [(render.scene_html(s, theme, last=(i == n - 1), tag=tag), 1080, 1920) for i, s in enumerate(scenes)]
-    pngs = render.render(pages, work, "scene")
-    vids = [_still_clip(png, d, work / f"scene-{i + 1}.mp4") for i, (png, d) in enumerate(zip(pngs, durs))]
+    vids = [work / f"scene-{i + 1}.mp4" for i in range(n)]
+    try:
+        render.record([(render.scene_html(s, theme, last=(i == n - 1), tag=tag, animate=True, dur=durs[i]), 1080, 1920, durs[i], vids[i])
+                       for i, s in enumerate(scenes)], FPS)
+    except Exception as e:                           # never skip a post because motion failed
+        print(f"Animation failed ({e}); using still scenes.")
+        pages = [(render.scene_html(s, theme, last=(i == n - 1), tag=tag), 1080, 1920) for i, s in enumerate(scenes)]
+        pngs = render.render(pages, work, "scene")
+        vids = [_still_clip(png, d, work / f"scene-{i + 1}.mp4") for i, (png, d) in enumerate(zip(pngs, durs))]
     return _join(vids, durs, audio, out_dir / "reel.mp4")
 
 
@@ -128,10 +134,25 @@ def build_demo(item: dict, theme: str, voice: str, out_dir: Path) -> Path:
     audio = work / "voice.m4a"
     _voice_track(clips, pads, audio)
 
-    frame, cta = render.render([
-        (render.demo_frame_html(item, theme), 1080, 1920),
-        (render.scene_html({"headline": item["cta"]["headline"], "sub": "Chat with IMADI Tech on WhatsApp."}, theme, last=True), 1080, 1920),
-    ], work, "demo")
+    intro = 4.5                                       # seconds of motion on the frame, then it holds
+    frame_clip, cta_clip = work / "frame.mp4", work / "cta.mp4"
+    try:
+        render.record([
+            (render.demo_frame_html(item, theme, animate=True, dur=intro), 1080, 1920, intro, frame_clip),
+            (render.scene_html({"headline": item["cta"]["headline"], "sub": "Chat with IMADI Tech on WhatsApp."}, theme, last=True,
+                               animate=True, dur=durs[1]), 1080, 1920, durs[1], cta_clip),
+        ], FPS)
+        frame_in = ["-i", str(frame_clip)]
+        frame_chain = f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration=120[bg];"
+    except Exception as e:
+        print(f"Animation failed ({e}); using still frames.")
+        frame, cta = render.render([
+            (render.demo_frame_html(item, theme), 1080, 1920),
+            (render.scene_html({"headline": item["cta"]["headline"], "sub": "Chat with IMADI Tech on WhatsApp."}, theme, last=True), 1080, 1920),
+        ], work, "demo")
+        _still_clip(cta, durs[1], cta_clip)
+        frame_in = ["-loop", "1", "-framerate", str(FPS), "-i", str(frame)]
+        frame_chain = "[0:v]null[bg];"
 
     # Fit the recording inside the card, keeping its shape, centered.
     bx, by, bw, bh = render.DEMO_VIDEO_BOX
@@ -141,10 +162,10 @@ def build_demo(item: dict, theme: str, voice: str, out_dir: Path) -> Path:
     w, h = int(vw * scale) // 2 * 2, int(vh * scale) // 2 * 2
     x, y = bx + (bw - w) // 2, by + (bh - h) // 2
     demo_clip = work / "demo.mp4"
-    _run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(frame), "-i", str(video),
+    _run(["ffmpeg", "-y", *frame_in, "-i", str(video),
           "-filter_complex",
+          frame_chain +
           f"[1:v]fps={FPS},scale={w}:{h}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=120[d];"
-          f"[0:v][d]overlay={x}:{y}:shortest=0,format=yuv420p[v]",
+          f"[bg][d]overlay={x}:{y}:shortest=0,format=yuv420p[v]",
           "-map", "[v]", "-t", f"{durs[0]:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(FPS), str(demo_clip)])
-    cta_clip = _still_clip(cta, durs[1], work / "cta.mp4")
     return _join([demo_clip, cta_clip], durs, audio, out_dir / "reel.mp4")

@@ -68,6 +68,49 @@ li:before{content:"";position:absolute;left:0;top:6px;width:38px;height:38px;bor
 """
 
 
+ANIM_CSS = """
+@keyframes pop{0%{opacity:0;transform:translateY(70px) scale(.8)}60%{opacity:1;transform:translateY(-10px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate(-4%,-3%) scale(1)}to{transform:translate(4%,3%) scale(1.15)}}
+@keyframes pan{from{background-position:0 0}to{background-position:0 120px}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes bar{from{width:0}to{width:100%}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-70px)}}
+.anim .glow{animation:drift 5s ease-in-out infinite alternate}
+.anim .grid{animation:pan 7s linear infinite}
+.anim .w{display:inline-block;opacity:0;animation:pop .6s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:calc(var(--i)*.1s + .2s)}
+.anim .w.em{background:var(--hl);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anim p.lead,.anim .client{opacity:0;animation:rise .6s ease-out forwards;animation-delay:var(--ld,.8s)}
+.anim .btn{opacity:0;animation:rise .6s ease-out forwards,pulse 1.3s ease-in-out infinite;animation-delay:var(--ld,.8s),calc(var(--ld,.8s) + .6s)}
+.anim li{opacity:0;animation:rise .55s ease-out forwards;animation-delay:var(--d,1s)}
+.pbar{position:absolute;left:0;top:0;height:12px;background:var(--hl);z-index:5;animation:bar var(--dur,5s) linear forwards}
+.orb{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;animation:float 3.5s ease-in-out infinite alternate}
+.orb.a{width:150px;height:150px;right:90px;top:560px;background:linear-gradient(135deg,#19e8cf,#2a8cff)}
+.orb.b{width:90px;height:90px;left:70px;top:1260px;background:linear-gradient(135deg,#8b5cf6,#3d7bff);animation-delay:-1.2s}
+.orb.c{width:60px;height:60px;right:230px;top:1400px;background:linear-gradient(135deg,#2a8cff,#19e8cf);animation-delay:-2.4s}
+"""
+
+
+def _words(text: str) -> str:
+    """Headline split into per-word spans (gradient words keep their gradient) for pop-in motion."""
+    out, i = [], 0
+    for part in re.split(r"(\*.+?\*)", text):
+        em = part.startswith("*") and part.endswith("*") and len(part) > 2
+        for word in (part[1:-1] if em else part).split():
+            out.append(f'<span class="w{" em" if em else ""}" style="--i:{i}">{html.escape(word)}</span>')
+            i += 1
+    return " ".join(out)
+
+
+def _animate(doc: str, dur: float) -> str:
+    """Adds the motion layer (drifting glow, floating orbs, progress bar) to a rendered page."""
+    doc = doc.replace("</style>", ANIM_CSS + "</style>", 1)
+    doc = doc.replace('<div class="glow"></div>',
+                      f'<div class="glow"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>'
+                      f'<div class="pbar" style="--dur:{dur:.2f}s"></div>', 1)
+    return doc.replace('<body class="', '<body class="anim ', 1)
+
+
 def _rich(text: str) -> str:
     """Escape text, then turn *words* into gradient <em> spans."""
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(text))
@@ -143,31 +186,71 @@ def slide_html(slide: dict, theme: str, index: int, total: int) -> str:
     return _page(inner, theme=theme, tag=f"{index + 1} / {total}", width=1080, height=1350, h1=h1, dots=(index, total))
 
 
-def scene_html(scene: dict, theme: str, last: bool, tag: str = "WhatsApp automation") -> str:
-    sub = f'<p class="lead">{_rich(scene["sub"])}</p>' if scene.get("sub") else ""
-    btn = '<div class="btn">Chat with us on WhatsApp</div>' if last else ""
-    inner = f'<h1>{_rich(scene["headline"])}</h1>{sub}{btn}'
-    return _page(inner, theme=theme, tag=tag, width=1080, height=1920, h1=_h1_size(scene["headline"], 132), extra_class="reel")
+def scene_html(scene: dict, theme: str, last: bool, tag: str = "WhatsApp automation", animate: bool = False, dur: float = 5.0) -> str:
+    n_words = len(scene["headline"].replace("*", "").split())
+    ld = f"{n_words * 0.1 + 0.55:.2f}s"
+    head = _words(scene["headline"]) if animate else _rich(scene["headline"])
+    sub = f'<p class="lead" style="--ld:{ld}">{_rich(scene["sub"])}</p>' if scene.get("sub") else ""
+    btn = f'<div class="btn" style="--ld:{ld}">Chat with us on WhatsApp</div>' if last else ""
+    inner = f'<h1>{head}</h1>{sub}{btn}'
+    doc = _page(inner, theme=theme, tag=tag, width=1080, height=1920, h1=_h1_size(scene["headline"], 132), extra_class="reel")
+    return _animate(doc, dur) if animate else doc
 
 
 # Where the demo video sits inside the 1080x1920 frame (used by reel.py).
 DEMO_VIDEO_BOX = (48, 600, 984, 554)  # x, y, width, height
 
 
-def demo_frame_html(item: dict, theme: str) -> str:
+def demo_frame_html(item: dict, theme: str, animate: bool = False, dur: float = 4.0) -> str:
     """Reel frame for a client demo: headline on top, an empty card the video is laid
     into, and three points underneath."""
     css = CSS.replace("__W__", "1080").replace("__H__", "1920").replace("__H1__", str(_h1_size(item["headline"], 100)))
-    points = "".join(f"<li>{html.escape(p)}</li>" for p in item["points"])
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head>
+    n_words = len(item["headline"].replace("*", "").split())
+    base = n_words * 0.1 + 0.9
+    if animate:
+        points = "".join(f'<li style="--d:{base + 0.5 * k:.2f}s">{html.escape(p)}</li>' for k, p in enumerate(item["points"]))
+        head, cl = _words(item["headline"]), ' style="--ld:.1s"'
+    else:
+        points = "".join(f"<li>{html.escape(p)}</li>" for p in item["points"])
+        head, cl = _rich(item["headline"]), ""
+    doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head>
 <body class="{theme} demo"><div class="glow"></div><div class="grid"></div>
 <div class="top"><div class="brand"><img src="{LOGO}" alt="">IMADI<span>TECH</span></div><div class="tag">{html.escape(item.get("tag", "Real client work"))}</div></div>
-<div class="client">{html.escape(item["client"])}</div>
-<h1>{_rich(item["headline"])}</h1>
+<div class="client"{cl}>{html.escape(item["client"])}</div>
+<h1>{head}</h1>
 <div class="card"></div>
 <ul>{points}</ul>
 <div class="foot"><div class="wa"><i>{WA_ICON}</i>WhatsApp {config.WHATSAPP_DISPLAY}</div><div class="site">{config.WEBSITE}</div></div>
 </body></html>"""
+    return _animate(doc, dur) if animate else doc
+
+
+def record(jobs: list[tuple[str, int, int, float, Path]], fps: int = 30) -> None:
+    """Plays each animated page frame by frame and encodes it to an mp4.
+    jobs: (html, width, height, seconds, output path). Time is stepped by hand, so the
+    result is smooth no matter how slow the machine is."""
+    import subprocess
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        try:
+            for doc, w, h, seconds, out in jobs:
+                page = browser.new_page(viewport={"width": w, "height": h})
+                page.set_content(doc, wait_until="load")
+                page.evaluate("document.fonts.ready")
+                ff = subprocess.Popen(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
+                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps), str(out)],
+                    stdin=subprocess.PIPE)
+                try:
+                    for f in range(int(round(seconds * fps))):
+                        page.evaluate("t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t})", f * 1000 / fps)
+                        ff.stdin.write(page.screenshot(type="jpeg", quality=88))
+                finally:
+                    ff.stdin.close()
+                    ff.wait()
+                page.close()
+        finally:
+            browser.close()
 
 
 def render(pages: list[tuple[str, int, int]], out_dir: Path, prefix: str, transparent: bool = False) -> list[Path]:
