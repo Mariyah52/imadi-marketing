@@ -59,7 +59,7 @@ def plan(now: datetime | None = None, slot: str | None = None, force_format: str
     }
 
 
-LATE_LIMIT_HOURS = 4   # a slot GitHub started late still posts, up to this many hours after its time
+LATE_LIMIT_HOURS = 24  # a slot GitHub started late still posts any time later the same day (late beats never)
 
 
 def due_slot(posted: set[str], now: datetime | None = None) -> str | None:
@@ -71,6 +71,6 @@ def due_slot(posted: set[str], now: datetime | None = None) -> str | None:
     for s in SLOT_ORDER:
         fmt = today.get(s)
         start = config.SLOT_HOURS_PKT[s]
-        if fmt and start <= now.hour < start + LATE_LIMIT_HOURS and f"{s}-{fmt}" not in posted:
+        if fmt and start <= now.hour and f"{s}-{fmt}" not in posted:
             return s
     return None
