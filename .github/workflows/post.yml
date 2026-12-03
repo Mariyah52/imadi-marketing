@@ -6,6 +6,7 @@ on:
     # (UTC, Monday to Saturday) and posts whichever slot is due and not yet posted.
     # Slot times (11am, 3pm, 7pm Pakistan time) and formats are in bot/config.py.
     - cron: '7 * * * 1-6'
+    - cron: '37 * * * 1-6'
   workflow_dispatch:
     inputs:
       slot:
