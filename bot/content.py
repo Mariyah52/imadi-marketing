@@ -732,13 +732,24 @@ OWN_DEMOS = [
         "cta": {"headline": "Need a WhatsApp system *for your team?*", "line": "Need alerts or updates for your team on WhatsApp? Message IMADI Tech."},
         "caption": ("Built by IMADI Tech: HeatGuard.\n\nAn early-warning system for outdoor crews in extreme heat. It watches the weather, sends heat-safety guidance to workers on WhatsApp, lets a worker report feeling unwell, and alerts the supervisor while logging every step. It is guidance, not a medical diagnosis. (Demo shown with sample data.)"),
     },
+    {
+        "video": "bizauto.mp4", "tag": "Built by IMADI Tech", "client": "BizAuto · business automation for SMEs",
+        "headline": "Every WhatsApp chat *in one inbox*",
+        "points": ["Replies, quotes and orders in one place", "Complaints get an owner and a deadline", "A weekly health score for the business"],
+        "narration": ["This is BizAuto, a complete business automation platform for small businesses.",
+                      "Every customer chat lands in one team inbox, and the bot answers first.",
+                      "Complaints get a ticket, an owner, and a twenty-four hour deadline.",
+                      "Orders, delivery, and a weekly business health score sit in the same place."],
+        "cta": {"headline": "Want your business *on autopilot?*", "line": "Want WhatsApp and daily work automated for your business? Message IMADI Tech."},
+        "caption": ("Built by IMADI Tech: BizAuto.\n\nOne platform for the daily work of a small business: every WhatsApp chat in one team inbox with the bot answering first, complaints tracked with an owner and a 24-hour deadline, orders and delivery in one place, and a weekly business health score. (Demo shown with sample data.)"),
+    },
 ]
 
 # Client work and own products, mixed so the feed alternates between them.
 # The AI Sales Engine demo (PRODUCT_DEMOS[0]) is left out until the product is finished.
 DEMOS = [DEMOS[0], DEMOS[1], DEMOS[2], DEMOS[3], PRODUCT_DEMOS[1],
          DEMOS[4], DEMOS[5], DEMOS[6], PRODUCT_DEMOS[2],
-         OWN_DEMOS[0], OWN_DEMOS[1], OWN_DEMOS[2], OWN_DEMOS[3], OWN_DEMOS[4], OWN_DEMOS[5]]
+         OWN_DEMOS[0], OWN_DEMOS[1], OWN_DEMOS[2], OWN_DEMOS[3], OWN_DEMOS[4], OWN_DEMOS[5], OWN_DEMOS[6]]
 
 
 def pick_reel(nth: int) -> tuple[str, dict]:
