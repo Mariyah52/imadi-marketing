@@ -7,6 +7,7 @@ tests set FAKE_TTS=1 to use silent placeholder audio instead.
 import asyncio
 import os
 import subprocess
+import time
 from pathlib import Path
 
 from . import render
@@ -31,6 +32,33 @@ async def _tts(text: str, voice: str, out: Path) -> None:
     await edge_tts.Communicate(text, voice, rate="+4%").save(str(out))
 
 
+def _fallbacks(voice: str) -> list[str]:
+    """Same voice first, then the plain (non-Multilingual) version of it, then the other
+    American English voice, so one flaky voice on Microsoft's side cannot stop a post."""
+    plain = voice.replace("MultilingualNeural", "Neural")
+    other = "en-US-AndrewNeural" if "Ava" in voice else "en-US-AvaNeural"
+    out = []
+    for v in (voice, plain, other):
+        if v not in out:
+            out.append(v)
+    return out
+
+
+def _speak(line: str, voice: str, out: Path) -> None:
+    last = None
+    for v in _fallbacks(voice):
+        for attempt in range(3):
+            try:
+                asyncio.run(_tts(line, v, out))
+                if out.exists() and out.stat().st_size > 0:
+                    return
+            except Exception as e:  # NoAudioReceived, connection resets, etc.
+                last = e
+            time.sleep(2 * (attempt + 1))
+        print(f"Voice {v} gave no audio, trying the next one", flush=True)
+    raise last or RuntimeError("Text-to-speech produced no audio")
+
+
 def synthesize(lines: list[str], voice: str, work: Path) -> list[Path]:
     paths = []
     for i, line in enumerate(lines, start=1):
@@ -39,13 +67,7 @@ def synthesize(lines: list[str], voice: str, work: Path) -> list[Path]:
             secs = max(1.2, len(line.split()) / 2.6)  # roughly natural speaking pace
             _run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}", "-q:a", "9", str(out)])
         else:
-            for attempt in range(3):
-                try:
-                    asyncio.run(_tts(line, voice, out))
-                    break
-                except Exception:
-                    if attempt == 2:
-                        raise
+            _speak(line, voice, out)
         paths.append(out)
     return paths
 
