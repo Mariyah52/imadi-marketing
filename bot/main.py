@@ -31,6 +31,9 @@ def captions(item: dict, nth: int) -> dict:
 
 def build_media(plan: dict, item: dict, out: Path) -> list[Path]:
     theme = plan["theme"]
+    if item.get("images"):
+        out.mkdir(parents=True, exist_ok=True)
+        return [Path(shutil.copy2(ROOT / "assets" / "series" / n, out / n)) for n in item["images"]]
     if plan["format"] == "post":
         return render.render([(render.post_html(item, theme), 1080, 1350)], out, "post")
     if plan["format"] == "carousel":
