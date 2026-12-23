@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def captions(item: dict, nth: int) -> dict:
     body = item["caption"].strip()
-    tags = content.HASHTAG_SETS[nth % len(content.HASHTAG_SETS)]
+    tags = item.get("tags") or content.HASHTAG_SETS[nth % len(content.HASHTAG_SETS)]
     fb = (f"{body}\n\n💬 Chat with us on WhatsApp: {config.WHATSAPP_LINK}\n"
           f"🌐 See how it works: {config.WEBSITE_URL}\n\n{tags}")
     ig = (f"{body}\n\n💬 Chat with us on WhatsApp: tap the link in our bio, or message {config.WHATSAPP_DISPLAY}.\n\n{tags}")
