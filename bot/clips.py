@@ -30,12 +30,18 @@ from .reel import FADE, FPS, _duration, _run, _still_clip
 ROOT = Path(__file__).resolve().parent.parent
 INBOX = ROOT / "clips" / "inbox"
 USED = ROOT / "clips" / "used"
+READY = ROOT / "clips" / "ready"  # finished reels: posted exactly as they are
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 CTA_SECONDS = 2.8
 
 
 def next_clip() -> Path | None:
     clips = sorted(p for p in INBOX.glob("*") if p.suffix.lower() in VIDEO_EXT)
+    return clips[0] if clips else None
+
+
+def next_ready() -> Path | None:
+    clips = sorted(p for p in READY.glob("*") if p.suffix.lower() in VIDEO_EXT)
     return clips[0] if clips else None
 
 

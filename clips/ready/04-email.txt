@@ -1,0 +1,3 @@
+An automatic first reply, then follow-ups on schedule.
+
+The screens in this video are a demo with sample data.

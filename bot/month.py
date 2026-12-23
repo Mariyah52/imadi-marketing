@@ -350,6 +350,13 @@ CALENDAR = {
 _BANK = {"post": POSTS, "carousel": CAROUSELS, "reel": REELS}
 
 
+# The automation series takes over its slots.
+from . import automation
+CALENDAR.update(automation.CALENDAR)
+POSTS.update(automation.POSTS)
+CAROUSELS.update(automation.CAROUSELS)
+
+
 def lookup(date_iso: str, slot: str, fmt: str):
     """The planned item for this slot, or None to use the normal rotation."""
     entry = CALENDAR.get((date_iso, slot))

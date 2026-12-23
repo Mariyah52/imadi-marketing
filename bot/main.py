@@ -10,6 +10,7 @@ Local test (no posting):  python -m bot.main --dry-run --format reel --theme dar
 import argparse
 import json
 import os
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def captions(item: dict, nth: int) -> dict:
     body = item["caption"].strip()
-    tags = content.HASHTAG_SETS[nth % len(content.HASHTAG_SETS)]
+    tags = item.get("tags") or content.HASHTAG_SETS[nth % len(content.HASHTAG_SETS)]
     fb = (f"{body}\n\n💬 Chat with us on WhatsApp: {config.WHATSAPP_LINK}\n"
           f"🌐 See how it works: {config.WEBSITE_URL}\n\n{tags}")
     ig = (f"{body}\n\n💬 Chat with us on WhatsApp: tap the link in our bio, or message {config.WHATSAPP_DISPLAY}.\n\n{tags}")
@@ -90,6 +91,10 @@ def main() -> int:
             clip = Path(args.clip) if args.clip else clips.next_clip()
             if clip:
                 plan["reel_kind"], item = "clip", {"video": clip.name}
+            elif args.demo is None and clips.next_ready():
+                # Finished reels in clips/ready/ go next, oldest name first.
+                clip = clips.next_ready()
+                plan["reel_kind"], item = "ready", {"video": clip.name}
     else:
         item = planned or content.pick(plan["format"], plan["nth"])
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
@@ -101,6 +106,11 @@ def main() -> int:
         from . import clips
         reel_file, cap = clips.build(clip, plan["theme"], out)
         files, item = [reel_file], {"caption": cap, "video": clip.name}
+    elif plan.get("reel_kind") == "ready":
+        from . import clips
+        out.mkdir(parents=True, exist_ok=True)
+        files = [Path(shutil.copy2(clip, out / "reel.mp4"))]
+        item = {"caption": clips.caption_for(clip, []), "video": clip.name}
     else:
         files = build_media(plan, item, out)
     caps = captions(item, plan["nth"])
