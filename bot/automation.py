@@ -87,3 +87,21 @@ CALENDAR = {
     ("2026-12-30", "evening"): ("post", "auto_agent"),
     ("2026-12-31", "morning"): ("carousel", "auto_agent"),
 }
+
+# Finished artwork: posts and slides are posted from assets/series/ exactly as they are.
+for _k, _p in POSTS.items():
+    _p["images"] = [f"post-{_k}-1.jpg"]
+for _k, _c in CAROUSELS.items():
+    _c["images"] = [f"car-{_k}-{i}.jpg" for i in range(1, len(_c["slides"]) + 1)]
+
+POSTS["ref_flow"] = {"tags": TAGS, "images": ["post-ref_flow-1.jpg"],
+    "caption": "One new lead, and every next step connected. The screens here are a demo with sample data."}
+POSTS["ref_inbox"] = {"tags": TAGS, "images": ["post-ref_inbox-1.jpg"],
+    "caption": "Chats, notes and follow-ups in one place. The screens here are a demo with sample data."}
+CAROUSELS["story_tabs"] = {"tags": TAGS, "images": [f"story-{i}.jpg" for i in range(1, 6)],
+    "caption": "Too many tabs open? Swipe to see what changes when your tools work together."}
+CALENDAR.update({
+    ("2027-01-01", "morning"): ("post", "ref_flow"),
+    ("2027-01-01", "afternoon"): ("carousel", "story_tabs"),
+    ("2027-01-02", "morning"): ("post", "ref_inbox"),
+})
