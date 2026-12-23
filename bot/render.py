@@ -10,7 +10,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from . import config
+from . import config, mascot
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGO = "data:image/png;base64," + base64.b64encode((ROOT / "assets" / "logo.png").read_bytes()).decode()
@@ -161,7 +161,7 @@ def post_html(item: dict, theme: str) -> str:
         h1 = _h1_size(item["headline"], 96)
     else:
         raise ValueError(f"Unknown post layout: {lay}")
-    return _page(inner, theme=theme, tag=item.get("tag", ""), width=1080, height=1350, h1=h1)
+    return mascot.add(_page(inner, theme=theme, tag=item.get("tag", ""), width=1080, height=1350, h1=h1), item.get("mascot"))
 
 
 def slide_html(slide: dict, theme: str, index: int, total: int) -> str:
@@ -183,7 +183,7 @@ def slide_html(slide: dict, theme: str, index: int, total: int) -> str:
         h1 = _h1_size(slide["headline"], 90)
     else:
         raise ValueError(f"Unknown slide layout: {lay}")
-    return _page(inner, theme=theme, tag=f"{index + 1} / {total}", width=1080, height=1350, h1=h1, dots=(index, total))
+    return mascot.add(_page(inner, theme=theme, tag=f"{index + 1} / {total}", width=1080, height=1350, h1=h1, dots=(index, total)), slide.get("mascot"))
 
 
 def scene_html(scene: dict, theme: str, last: bool, tag: str = "WhatsApp automation", animate: bool = False, dur: float = 5.0) -> str:

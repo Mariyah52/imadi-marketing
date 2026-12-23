@@ -7,8 +7,9 @@ DM = "Message IMADI Tech on WhatsApp."
 
 def _car(cover, slides, cta, caption):
     return {"tags": TAGS, "caption": caption,
-            "slides": [{"layout": "cover", "headline": cover, "lead": "Swipe →"}, *slides,
-                       {"layout": "cta", "headline": cta, "lead": DM}]}
+            "slides": [{"layout": "cover", "headline": cover, "lead": "Swipe →", "mascot": "sad"},
+                       *({**s, "mascot": "talk"} for s in slides),
+                       {"layout": "cta", "headline": cta, "lead": DM, "mascot": "happy"}]}
 
 
 def _t(headline, lead):
@@ -16,7 +17,7 @@ def _t(headline, lead):
 
 
 def _post(layout, tag, headline, caption, **kw):
-    return {"layout": layout, "tag": tag, "headline": headline, "caption": caption, "tags": TAGS, **kw}
+    return {"layout": layout, "tag": tag, "headline": headline, "caption": caption, "tags": TAGS, "mascot": "happy", **kw}
 
 
 CAROUSELS = {
